@@ -6,7 +6,6 @@ public class TalonarioConsola {
 		// TODO Auto-generated method stub
 		
 		System.out.println("Hola");
-
 	}
 
 }
