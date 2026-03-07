@@ -10,7 +10,7 @@ public interface ITalonarioService {
 	public Talonario recuperar(Talonario talonario); //recuperar el talonario en base al objeto, dentro del objeto esta el carnet
 	public List<Talonario> recuperarTalonario();
 	public Talonario modificar (Talonario talonario);
-	public boolean eliminar (Talonario talonario);
+	public boolean eliminar (Talonario talonario); //eliminar
 	
 
 }
