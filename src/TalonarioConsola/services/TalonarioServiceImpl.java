@@ -11,8 +11,6 @@ public class TalonarioServiceImpl implements ITalonarioService{
 	List<Talonario> talonarios = null;//creacion de lista
 	
 	
-	
-
 	public TalonarioServiceImpl() {
 		talonarios = new LinkedList<>(); 
 	}
