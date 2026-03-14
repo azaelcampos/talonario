@@ -8,7 +8,7 @@ import TalonarioConsola.model.Talonario;
 public class TalonarioServiceImpl implements ITalonarioService{
 	
 	//creacion lista
-	List<Talonario> talonarios = null;
+	List<Talonario> talonarios = null;//creacion de lista
 	
 	
 	
@@ -42,7 +42,7 @@ public class TalonarioServiceImpl implements ITalonarioService{
 	@Override
 	public Talonario modificar(Talonario talonario) {
 		// TODO Auto-generated method stub
-		return null;
+		return null;//null
 	}
 
 	@Override
