@@ -70,10 +70,42 @@ public class TalonarioServiceImpl implements ITalonarioService{
 	}
 
 	@Override
-	public Talonario modificar(Talonario talonario) {
-		// TODO Auto-generated method stub
-		return talonario;//null
+	public boolean modificar(Talonario talonario) {
+	    boolean hecho = false; // Variable para el retorno
+	    ConexionMySQL conexion = new ConexionMySQL();
+	    Connection con = null;
+	    PreparedStatement ps = null;
+	    
+	    String sql = "UPDATE Talonario SET descripcion = ?, fecha = ?, estado = ? WHERE carnet = ?"; 
+	    
+	    try {
+	        con = conexion.getConexion();
+	        if (con != null) {
+	            ps = con.prepareStatement(sql);
+	            ps.setString(1, talonario.getDescripcion());
+	            ps.setString(2, talonario.getFecha());
+	            ps.setString(3, talonario.getEstado());
+	            ps.setString(4, talonario.getCarnet());
+	            
+	            int filas = ps.executeUpdate();
+	            if (filas > 0) {
+	                hecho = true; // Si se actualizó al menos una fila, es un éxito
+	                System.out.println("✅ Registro modificado correctamente.");
+	            }
+	        }
+	    } catch (SQLException e) {
+	        System.err.println("❌ Error al modificar: " + e.getMessage());
+	    } finally {
+	        try {
+	            if (ps != null) ps.close();
+	            if (con != null) con.close();
+	        } catch (SQLException e) {
+	            e.printStackTrace();
+	        }
+	    }
+	    return hecho; // Ahora devolvemos el boolean que pide la interfaz
 	}
+	
 
 	@Override
 	public boolean eliminar(Talonario talonario) {

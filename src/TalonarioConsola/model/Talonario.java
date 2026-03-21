@@ -40,8 +40,4 @@ public class Talonario extends TalonarioServiceImpl {
 	public void setEstado(String estado) {
 		this.estado = estado;
 	}
-	
-	
-	
-
 }
