@@ -17,15 +17,15 @@ public class TalonarioServiceImpl implements ITalonarioService{
 	    boolean hecho = false;
 	    ConexionMySQL conexion = new ConexionMySQL();
 	    Connection con = null;
-	    PreparedStatement ps = null; // Inicializamos en null
+	    PreparedStatement ps = null; 
 	    
-	    // IMPORTANTE: Verifica que el nombre de la tabla en SQL coincida (Talonario o talonario)
+	   
 	    String sql = "INSERT INTO Talonario (carnet, descripcion, fecha, estado) VALUES (?, ?, ?, ?)"; 
 	    
 	    try {
 	        con = conexion.getConexion();
 	        
-	        // Verificamos que la conexión se haya establecido antes de continuar
+	        
 	        if (con != null) {
 	            ps = con.prepareStatement(sql);
 	            ps.setString(1, talonario.getCarnet());
@@ -43,9 +43,9 @@ public class TalonarioServiceImpl implements ITalonarioService{
 	    } catch (SQLException e) {
 	        System.err.println("❌ Error al guardar en la base de datos: " + e.getMessage());
 	    } finally {
-	        // CAMBIO CRUCIAL: Solo cerrar si 'con' no es null
+	        
 	        try {
-	            if (ps != null) ps.close(); // También es buena práctica cerrar el statement
+	            if (ps != null) ps.close(); 
 	            if (con != null) {
 	                con.close();
 	            }
@@ -71,7 +71,7 @@ public class TalonarioServiceImpl implements ITalonarioService{
 
 	@Override
 	public boolean modificar(Talonario talonario) {
-	    boolean hecho = false; // Variable para el retorno
+	    boolean hecho = false; 
 	    ConexionMySQL conexion = new ConexionMySQL();
 	    Connection con = null;
 	    PreparedStatement ps = null;
@@ -89,7 +89,7 @@ public class TalonarioServiceImpl implements ITalonarioService{
 	            
 	            int filas = ps.executeUpdate();
 	            if (filas > 0) {
-	                hecho = true; // Si se actualizó al menos una fila, es un éxito
+	                hecho = true; 
 	                System.out.println("✅ Registro modificado correctamente.");
 	            }
 	        }
@@ -103,7 +103,7 @@ public class TalonarioServiceImpl implements ITalonarioService{
 	            e.printStackTrace();
 	        }
 	    }
-	    return hecho; // Ahora devolvemos el boolean que pide la interfaz
+	    return hecho; 
 	}
 	
 
